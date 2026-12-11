@@ -1,0 +1,95 @@
+﻿export const DEPARTMENTS = [
+  {
+    slug: 'academic',
+    key: 'ACADEMIC',
+    name: 'Academic Support',
+    short: 'Guidance for coursework, study plans, and confident progress.',
+    headline: 'Learn with confidence. Grow at your pace.',
+    intro: 'When classes feel heavy or plans feel unclear, Academic Support helps you find a steady next step.',
+    services: ['Course and study guidance', 'Academic planning support', 'Extension and workload direction', 'Connection to learning resources'],
+    color: '#6d8cff',
+    glow: '#9db5ff',
+    bg: 'from-[#1a2a6c] via-[#3b4fa3] to-[#7aa7d9]',
+    accent: 'text-indigo-200',
+  },
+  {
+    slug: 'wellbeing',
+    key: 'WELLBEING',
+    name: 'Counselling and Wellbeing',
+    short: 'A calm, human space to ask for support when life feels heavy.',
+    headline: 'A little support can make a big difference.',
+    intro: 'You do not have to carry everything alone. This space is here to help you feel heard and supported.',
+    services: ['Wellbeing check-in support', 'Counselling referral guidance', 'Stress and balance support', 'Safe connection to caring staff'],
+    color: '#7dd9c4',
+    glow: '#b8efe2',
+    bg: 'from-[#1d5f63] via-[#4ea7a0] to-[#b7dfe8]',
+    accent: 'text-emerald-100',
+  },
+  {
+    slug: 'financial',
+    key: 'FINANCIAL',
+    name: 'Financial Aid',
+    short: 'Clear guidance for fees, hardship, and practical options.',
+    headline: 'Find clarity. Explore your possibilities.',
+    intro: 'Money worries can feel overwhelming. Financial Aid helps you understand options and take a practical next step.',
+    services: ['Fee and payment guidance', 'Hardship support direction', 'Financial options information', 'Referral to the right finance help'],
+    color: '#f2c879',
+    glow: '#ffe6a8',
+    bg: 'from-[#5a4a1f] via-[#9a7b3a] to-[#e7d3a8]',
+    accent: 'text-amber-100',
+  },
+  {
+    slug: 'accessibility',
+    key: 'ACCESSIBILITY',
+    name: 'Accessibility Services',
+    short: 'Support designed around your needs, strengths, and goals.',
+    headline: 'Your needs matter. Your potential has no limits.',
+    intro: 'Accessibility Services helps remove barriers so you can participate, learn, and thrive on your terms.',
+    services: ['Accessibility adjustment guidance', 'Learning access support', 'Assistive support direction', 'Inclusive service referrals'],
+    color: '#ffb089',
+    glow: '#ffd2bf',
+    bg: 'from-[#6b3b3b] via-[#b06a5a] to-[#f0c9b3]',
+    accent: 'text-orange-100',
+  },
+  {
+    slug: 'accommodation',
+    key: 'ACCOMMODATION',
+    name: 'Accommodation Support',
+    short: 'Help finding stability, comfort, and a place to belong.',
+    headline: 'Find a space where you feel at home.',
+    intro: 'A safe, stable place to live makes everything easier. We can help you navigate housing concerns.',
+    services: ['Housing concern guidance', 'Residence issue support', 'Accommodation options direction', 'Connection to housing services'],
+    color: '#f2a7a0',
+    glow: '#ffd6d1',
+    bg: 'from-[#6a3f4f] via-[#b07a86] to-[#f0d2c8]',
+    accent: 'text-rose-100',
+  },
+  {
+    slug: 'general',
+    key: 'OTHER',
+    name: 'General Student Services',
+    short: 'Not sure where to start? We will help you find the way.',
+    headline: "Whatever the question, we'll help you find a way.",
+    intro: 'If your concern does not fit neatly into one box, start here. We will help connect you to the right support.',
+    services: ['General student guidance', 'Service navigation', 'Request routing support', 'Help finding the right team'],
+    color: '#7fd3ff',
+    glow: '#c6ecff',
+    bg: 'from-[#1f5673] via-[#4b8fb3] to-[#b9deef]',
+    accent: 'text-sky-100',
+  },
+];
+
+export const MOTIVATION_LINES = [
+  'Every small step is progress.',
+  "You don't have to figure everything out alone.",
+  'Your future is full of possibilities.',
+  'Asking for support is a strength.',
+  "Let's make your next step a little easier.",
+];
+
+export function getDepartmentBySlug(slug) {
+  return DEPARTMENTS.find((d) => d.slug === slug);
+}
+export function getDepartmentByKey(key) {
+  return DEPARTMENTS.find((d) => d.key === key);
+}

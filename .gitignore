@@ -1,0 +1,23 @@
+﻿# Environment / secrets
+.env
+.env.local
+.env.*.local
+frontend/.env
+backend/.env
+
+# Dependencies / builds
+node_modules/
+frontend/node_modules/
+frontend/dist/
+backend/target/
+
+# IDE / OS
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
