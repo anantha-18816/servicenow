@@ -1,57 +1,90 @@
-﻿
-name: Deploy Frontend to GitHub Pages
+﻿import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import RoleRoute from './components/RoleRoute';
+import ScrollToTop from './components/ScrollToTop';
+import StaffLayout from './layouts/StaffLayout';
+import AdminLayout from './layouts/AdminLayout';
 
-on:
-  push:
-    branches:
-      - main
-  workflow_dispatch:
+import LandingPage from './pages/LandingPage';
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
+import DashboardPage from './pages/DashboardPage';
+import DepartmentsPage from './pages/DepartmentsPage';
+import AcademicPage from './pages/AcademicPage';
+import WellbeingPage from './pages/WellbeingPage';
+import FinancialAidPage from './pages/FinancialAidPage';
+import AccessibilityPage from './pages/AccessibilityPage';
+import AccommodationPage from './pages/AccommodationPage';
+import GeneralServicesPage from './pages/GeneralServicesPage';
+import SubmitRequestPage from './pages/SubmitRequestPage';
+import TrackRequestPage from './pages/TrackRequestPage';
+import ProfilePage from './pages/ProfilePage';
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+import StaffDashboardPage from './pages/staff/StaffDashboardPage';
+import StaffRequestsPage from './pages/staff/StaffRequestsPage';
+import StaffRequestDetailPage from './pages/staff/StaffRequestDetailPage';
+import StaffProfilePage from './pages/staff/StaffProfilePage';
 
-concurrency:
-  group: pages
-  cancel-in-progress: true
+import AdminDashboardPage from './pages/admin/AdminDashboardPage';
+import AdminAnalyticsPage from './pages/admin/AdminAnalyticsPage';
+import AdminRequestsPage from './pages/admin/AdminRequestsPage';
+import AdminRequestDetailPage from './pages/admin/AdminRequestDetailPage';
+import AdminProfilePage from './pages/admin/AdminProfilePage';
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
+export default function App() {
+  return (
+    <AuthProvider>
+      <HashRouter>
+        <ScrollToTop />
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/departments" element={<DepartmentsPage />} />
+          <Route path="/departments/academic" element={<AcademicPage />} />
+          <Route path="/departments/wellbeing" element={<WellbeingPage />} />
+          <Route path="/departments/financial" element={<FinancialAidPage />} />
+          <Route path="/departments/accessibility" element={<AccessibilityPage />} />
+          <Route path="/departments/accommodation" element={<AccommodationPage />} />
+          <Route path="/departments/general" element={<GeneralServicesPage />} />
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+          <Route path="/dashboard" element={<RoleRoute roles={['STUDENT']}><DashboardPage /></RoleRoute>} />
+          <Route path="/submit-request" element={<RoleRoute roles={['STUDENT']}><SubmitRequestPage /></RoleRoute>} />
+          <Route path="/track-request" element={<RoleRoute roles={['STUDENT']}><TrackRequestPage /></RoleRoute>} />
+          <Route path="/profile" element={<RoleRoute roles={['STUDENT']}><ProfilePage /></RoleRoute>} />
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
+          <Route path="/staff" element={<Navigate to="/staff/dashboard" replace />} />
+          <Route
+            element={(
+              <RoleRoute roles={['STAFF']}>
+                <StaffLayout />
+              </RoleRoute>
+            )}
+          >
+            <Route path="/staff/dashboard" element={<StaffDashboardPage />} />
+            <Route path="/staff/requests" element={<StaffRequestsPage />} />
+            <Route path="/staff/requests/:id" element={<StaffRequestDetailPage />} />
+            <Route path="/staff/profile" element={<StaffProfilePage />} />
+          </Route>
 
-      - name: Install dependencies
-        working-directory: frontend
-        run: npm ci
+          <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
+          <Route
+            element={(
+              <RoleRoute roles={['ADMIN']}>
+                <AdminLayout />
+              </RoleRoute>
+            )}
+          >
+            <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
+            <Route path="/admin/analytics" element={<AdminAnalyticsPage />} />
+            <Route path="/admin/requests" element={<AdminRequestsPage />} />
+            <Route path="/admin/requests/:id" element={<AdminRequestDetailPage />} />
+            <Route path="/admin/profile" element={<AdminProfilePage />} />
+          </Route>
 
-      - name: Build frontend
-        working-directory: frontend
-        run: npm run build
-
-      - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: frontend/dist
-
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </HashRouter>
+    </AuthProvider>
+  );
+}
