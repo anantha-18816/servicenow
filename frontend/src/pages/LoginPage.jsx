@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Mail, Lock } from 'lucide-react';
 import Layout from '../components/Layout';
 import { useAuth } from '../context/AuthContext';
+import { getApiError } from '../services/api';
+import { roleHome } from '../lib/portal';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -20,10 +22,11 @@ export default function LoginPage() {
     setLoading(true);
     try {
       const user = await login(form.email.trim(), form.password);
-      const dest = user.role === 'ADMIN' ? '/dashboard' : user.role === 'STAFF' ? '/dashboard' : from;
+      const safeFrom = from.startsWith('/staff') || from.startsWith('/admin') ? '/dashboard' : from;
+      const dest = user.role === 'STUDENT' ? safeFrom : roleHome(user.role);
       navigate(dest, { replace: true });
     } catch (err) {
-      setError(err?.response?.data?.message || (err?.message === 'Network Error' ? 'Unable to reach the server. Please make sure the backend is running.' : 'Unable to sign in. Please check your details.'));
+      setError(getApiError(err, 'Unable to sign in. Please check your details.'));
     } finally {
       setLoading(false);
     }

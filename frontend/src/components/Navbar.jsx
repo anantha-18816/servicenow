@@ -11,6 +11,15 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
 
+  const role = user?.role;
+  const isStudent = !role || role === 'STUDENT';
+  const portal = role === 'ADMIN'
+    ? { to: '/admin/dashboard', label: 'Admin portal' }
+    : role === 'STAFF'
+      ? { to: '/staff/dashboard', label: 'Staff workspace' }
+      : null;
+  const profilePath = role === 'ADMIN' ? '/admin/profile' : role === 'STAFF' ? '/staff/profile' : '/profile';
+
   const onLogout = async () => {
     await logout();
     setOpen(false);
@@ -32,14 +41,15 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-7">
             <NavLink to="/" className={active}>Home</NavLink>
             <NavLink to="/departments" className={active}>Departments</NavLink>
-            {isAuthenticated && <NavLink to="/dashboard" className={active}>My Space</NavLink>}
-            {isAuthenticated && <NavLink to="/track-request" className={active}>Track request</NavLink>}
+            {isAuthenticated && isStudent && <NavLink to="/dashboard" className={active}>My Space</NavLink>}
+            {isAuthenticated && isStudent && <NavLink to="/track-request" className={active}>Track request</NavLink>}
+            {isAuthenticated && portal && <NavLink to={portal.to} className={active}>{portal.label}</NavLink>}
           </div>
 
           <div className="hidden md:flex items-center gap-3">
             {isAuthenticated ? (
               <>
-                <Link to="/profile" className="btn-ghost"><UserRound size={16} />{user?.fullName?.split(' ')[0] || 'Profile'}</Link>
+                <Link to={profilePath} className="btn-ghost"><UserRound size={16} />{user?.fullName?.split(' ')[0] || 'Profile'}</Link>
                 <button onClick={onLogout} className="btn-secondary !py-2.5 !px-4"><LogOut size={16} />Logout</button>
               </>
             ) : (
@@ -59,12 +69,13 @@ export default function Navbar() {
           <div className="md:hidden mt-2 glass rounded-2xl p-4 flex flex-col gap-3">
             <NavLink to="/" className={active} onClick={() => setOpen(false)}>Home</NavLink>
             <NavLink to="/departments" className={active} onClick={() => setOpen(false)}>Departments</NavLink>
-            {isAuthenticated && <NavLink to="/dashboard" className={active} onClick={() => setOpen(false)}>My Space</NavLink>}
-            {isAuthenticated && <NavLink to="/track-request" className={active} onClick={() => setOpen(false)}>Track request</NavLink>}
+            {isAuthenticated && isStudent && <NavLink to="/dashboard" className={active} onClick={() => setOpen(false)}>My Space</NavLink>}
+            {isAuthenticated && isStudent && <NavLink to="/track-request" className={active} onClick={() => setOpen(false)}>Track request</NavLink>}
+            {isAuthenticated && portal && <NavLink to={portal.to} className={active} onClick={() => setOpen(false)}>{portal.label}</NavLink>}
             <div className="h-px bg-slate-200/70 my-1" />
             {isAuthenticated ? (
               <>
-                <Link to="/profile" className={baseLink} onClick={() => setOpen(false)}>Profile</Link>
+                <Link to={profilePath} className={baseLink} onClick={() => setOpen(false)}>Profile</Link>
                 <button onClick={onLogout} className="btn-secondary w-full justify-center">Logout</button>
               </>
             ) : (

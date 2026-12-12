@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Mail, Lock, User } from 'lucide-react';
 import Layout from '../components/Layout';
 import { useAuth } from '../context/AuthContext';
+import { getApiError } from '../services/api';
 
 export default function RegisterPage() {
   const { register } = useAuth();
@@ -22,7 +23,7 @@ export default function RegisterPage() {
       await register(form.fullName.trim(), form.email.trim(), form.password);
       navigate('/dashboard', { replace: true });
     } catch (err) {
-      setError(err?.response?.data?.message || (err?.message === 'Network Error' ? 'Unable to reach the server. Please make sure the backend is running.' : 'Unable to create your account. Please try again.'));
+      setError(getApiError(err, 'Unable to create your account. Please try again.'));
     } finally {
       setLoading(false);
     }
