@@ -1,8 +1,12 @@
-﻿import { defineConfig } from 'vite'
+﻿
+import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
+  base: '/servicenow/',
+
   plugins: [react()],
+
   server: {
     port: 5173,
     proxy: {
@@ -12,6 +16,7 @@ export default defineConfig({
       },
     },
   },
+
   build: {
     rollupOptions: {
       output: {
