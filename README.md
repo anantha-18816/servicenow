@@ -135,3 +135,4 @@ Content-Type: application/json
 - Synthetic demo data only; no real student personal/medical information.
 - Triage is rule-based/explainable (Phase 3); currently requests default to `humanReviewRequired=true` until triage evaluates.
 - PostgreSQL integration is configured via env vars/JPA; automated tests run against H2. Live Postgres verification requires a running local Postgres instance.
+GitHub Pages deployment setup
